@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+    </head>
+    <body>
+        <form>
+            <label for="usuario">Usuario</label>
+            <input id="txtUsuario" type="text" readonly /><br />
+            <label for="ciudad">Ciudad</label>
+            <input id="txtCiudad" type="text" readonly /><br />
+            <label for="edad">Edad</label>
+            <input id="txtEdad" type="text" readonly /><br /><br />
+
+            <button id="btnMostrar">Mostrar Cookies</button>
+            <button id="btnBorrar">Borrar Cookies</button>
+        </form>
+
+        <script defer>
+            //=============  REFERENCIAS HTML/JS  ====================
+
+            const txtUsuario = document.getElementById("txtUsuario");
+            const txtCiudad = document.getElementById("txtCiudad");
+            const txtEdad = document.getElementById("txtEdad");
+            const btnBorrar = document.getElementById("btnBorrar");
+            const btnMostrar = document.getElementById("btnMostrar");
+
+            const usuario = "Javier Grijalba";
+            const edad = 38;
+            const ciudad = {
+                nombre: "Barañain",
+                provincia: "Navarra",
+                poblacion: 24560,
+            };
+
+            //=============  MANEJO DE COOKIES  ====================
+
+            guardarCookie("usuario", usuario);
+            guardarCookie("edad", edad);
+            guardarCookie("ciudad", `${JSON.stringify(ciudad)}`);
+            
+            function guardarCookie(nombre, valor) {
+                document.cookie = `${nombre}=${encodeURIComponent(valor)}`;
+            };
+
+            function recuperarCookie(nombre) {
+                const cookies = document.cookie.split(";");
+                for(cookie of cookies){
+                    cookie = cookie.trim();
+                    const [clave, valor] = cookie.split("=");
+                    if(clave === nombre){
+                        return valor;
+                    }
+                }
+                return "error";
+            };
+
+            function borrarCookie(nombre) {
+                document.cookie = `${nombre}; max-age = 0`;
+            };
+
+            //=============  ACCIÓN DE LOS BOTONES  ====================
+
+            btnMostrar.addEventListener("click", (evento) => {
+                evento.preventDefault();
+                imprimirCookies();
+            });
+
+            btnBorrar.addEventListener("click", (evento) => {
+                evento.preventDefault();
+                imprimirCookies();
+            });
+
+            function imprimirCookies(){
+                txtUsuario.value = recuperarCookie("usuario");
+                txtCiudad.value = recuperarCookie("ciudad");
+                txtEdad.value = recuperarCookie("edad");
+            };
+
+        </script>
+    </body>
+</html>
