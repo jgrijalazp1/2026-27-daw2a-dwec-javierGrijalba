@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITULO</title>
+</head>
+<body>
+    <script defer>
+        let obj_head = document.documentElement.firstChild;
+        console.warn("Usando nodos");
+        console.log(`Nombre: ${obj_head.nodeName} | Tipo: ${obj_head.nodeType} | Valor: ${obj_head.nodeValue}`);
+        
+        let obj_head2 = document.getElementsByTagName("head")[0];
+        console.warn("Usando getElement...");
+        console.log(`Nombre: ${obj_head2.nodeName} | Tipo: ${obj_head2.nodeType} | Valor: ${obj_head2.nodeValue}`);
+
+        console.warn(`Numero de hijos del 'head': ${obj_head.childNodes.length}`)
+        for(const nodoHijo of obj_head.childNodes){
+            console.log(`Nombre: ${nodoHijo.nodeName} | Tipo: ${obj_head2.nodeType} | Valor: ${obj_head2.nodeValue}`);
+        }
+
+        let obj_titulo = obj_head.getElementsByTagName("title")[0];
+        let obj_textoTitulo = obj_titulo.firstChild;
+        console.warn("Y POR FIN")
+        console.log(`Nombre: ${obj_textoTitulo.nodeName} | Tipo: ${obj_textoTitulo.nodeType} | Valor: ${obj_textoTitulo.nodeValue}`);
+    </script>
+</body>
+</html>
