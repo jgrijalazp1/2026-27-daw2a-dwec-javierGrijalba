@@ -56,25 +56,47 @@
             auctor.
         </p>
         <script>
-            const obj_body = document.documentElement.lastChild;
-            //console.log(obj_body);
+            const as = document.querySelectorAll("a");
 
-            obj_body.childNodes.forEach(function (hijo){
-                if(hijo.nodeType === ){
-                    console.log()
-                };
-            });
-
-            for(const par of obj_body.childNodes){
-                console.log(par);
-            }
+            /* A) Número de enlaces en la página */
+            console.log(`Numero de enlaces: ${as.length}`);
             
+            /* B) Dirección a la que enlaza en penúltimo enlace */
+            let direccion = "nulo";
+            if(as.length > 2){
+                direccion = as[as.length - 2].href;
+            }
+            console.log(`Direccion del penúltimo enlace: ${direccion}`);
+            
+            /* C) Número de enlaces que apuntan a 'http://prueba' */
+            let numEnlaces = 0;
+            as.forEach(enlace => {
+                if(enlace.getAttribute('href') === "http://prueba"){
+                    numEnlaces++;
+                }
+            });
+            console.log(`Numero de enlaces que apuntan a 'http://prueba': ${numEnlaces}`)
+            
+            /* D) Número de enlaces del tercer párrafo */
+            const p3 = document.querySelectorAll("p")[2];
+            console.log(p3);
+            p3.childNodes.forEach(hijo => );
 
 
-
-            const parrafos = document.querySelectorAll("a");
-            //console.log(`Numero de enlaces: ${parrafos.length + 1}`);
-            //console.log(parrafos);
+            // LA FORMA RARA Y COMPLICADA
+            /*
+            const obj_body = document.documentElement.lastChild;
+            console.log(obj_body);
+            const as = [];
+            obj_body.childNodes.forEach(function (hijo){
+                hijo.childNodes.forEach(function (nieto){
+                    if(new RegExp(/^a$/i).test(nieto.nodeName)){
+                    //console.log(n++)
+                    arrayEnlaces.
+                    };
+                });
+            }); 
+            */
         </script>
     </body>
 </html>
