@@ -80,8 +80,11 @@
             /* D) Número de enlaces del tercer párrafo */
             const p3 = document.querySelectorAll("p")[2];
             console.log(p3);
-            p3.childNodes.forEach(hijo => );
-
+            let numAs = 0;
+            p3.childNodes.forEach(hijo => {if(hijo.nodeName === 'a'){
+                numAs++;
+            }});
+            console.log(numAs);
 
             // LA FORMA RARA Y COMPLICADA
             /*
