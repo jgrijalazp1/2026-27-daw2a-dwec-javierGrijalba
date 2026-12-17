@@ -5,15 +5,15 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     </head>
     <body>
-        
         <p>
-            Lorem ipsum dolor sit amet,<a href="http://prueba">consectetuer adipiscing elit</a>. Sed mattis
-            enim vitae orci. Phasellus libero. Maecenas nisl arcu, consequat
-            congue, commodo nec, commodo ultricies, turpis. Quisque sapien nunc,
-            posuere vitae, rutrum et, luctus at, pede. Pellentesque massa ante,
-            ornare id, aliquam vitae, ultrices porttitor, pede. Nullam sit amet
-            nisl elementum elit convallis malesuada. Phasellus magna sem, semper
-            quis, faucibus ut, rhoncus non, mi.
+            Lorem ipsum dolor sit amet,<a href="http://prueba"
+                >consectetuer adipiscing elit</a
+            >. Sed mattis enim vitae orci. Phasellus libero. Maecenas nisl arcu,
+            consequat congue, commodo nec, commodo ultricies, turpis. Quisque
+            sapien nunc, posuere vitae, rutrum et, luctus at, pede. Pellentesque
+            massa ante, ornare id, aliquam vitae, ultrices porttitor, pede.
+            Nullam sit amet nisl elementum elit convallis malesuada. Phasellus
+            magna sem, semper quis, faucibus ut, rhoncus non, mi.
             <a href="http://prueba2">Fusce porta</a>. Duis pellentesque, felis
             eu adipiscing ullamcorper, odio urna consequat arcu, at posuere ante
             quam non dolor. Lorem ipsum dolor sit amet, consectetuer adipiscing
@@ -60,31 +60,34 @@
 
             /* A) Número de enlaces en la página */
             console.log(`Numero de enlaces: ${as.length}`);
-            
+
             /* B) Dirección a la que enlaza en penúltimo enlace */
             let direccion = "nulo";
-            if(as.length > 2){
+            if (as.length > 2) {
                 direccion = as[as.length - 2].href;
             }
             console.log(`Direccion del penúltimo enlace: ${direccion}`);
-            
+
             /* C) Número de enlaces que apuntan a 'http://prueba' */
             let numEnlaces = 0;
-            as.forEach(enlace => {
-                if(enlace.getAttribute('href') === "http://prueba"){
+            as.forEach((enlace) => {
+                if (enlace.getAttribute("href") === "http://prueba") {
                     numEnlaces++;
                 }
             });
-            console.log(`Numero de enlaces que apuntan a 'http://prueba': ${numEnlaces}`)
-            
+            console.log(
+                `Numero de enlaces que apuntan a 'http://prueba': ${numEnlaces}`,
+            );
+
             /* D) Número de enlaces del tercer párrafo */
-            const p3 = document.querySelectorAll("p")[2];
-            console.log(p3);
+            const parrafo3 = document.querySelectorAll("p")[2];
             let numAs = 0;
-            p3.childNodes.forEach(hijo => {if(hijo.nodeName === 'a'){
-                numAs++;
-            }});
-            console.log(numAs);
+            parrafo3.childNodes.forEach((hijo) => {
+                if (hijo.nodeName === "A") {
+                    numAs++;
+                }
+            });
+            console.log(`Número de enlaces del tercer párrafo: ${numAs}`);
 
             // LA FORMA RARA Y COMPLICADA
             /*
